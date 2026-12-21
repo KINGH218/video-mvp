@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دروستکەری ڤیدیۆ بە نووسین</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+    .card { max-width: 520px; margin: auto; background: #1e293b; padding: 20px; border-radius: 14px; }
+    textarea, select, button { width: 100%; margin-top: 10px; padding: 12px; border-radius: 10px; border: 0; font-size: 15px; box-sizing: border-box; }
+    textarea { min-height: 110px; background: #0f172a; color: #fff; border: 1px solid #334155; }
+    select { background: #0f172a; color: #fff; }
+    button { background: #2563eb; color: #fff; font-weight: bold; cursor: pointer; }
+    .meta { display: flex; justify-content: space-between; font-size: 13px; color: #94a3b8; margin-top: 8px; }
+    #status { margin-top: 14px; padding: 12px; border-radius: 10px; background: #0f172a; font-size: 14px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>ڤیدیۆ بە نووسین دروست بکە</h2>
+    <div class="meta">
+      <span>باڵانسی کرێدیت: <strong id="credits">50</strong></span>
+      <span>تێچوو: 10 کرێدیت</span>
+    </div>
+
+    <textarea id="prompt" placeholder="بۆ نموونە: ڕیکلامێکی کورت و خێرا بۆ قاوەخانەیەک بە ڕووناکی گەرم..."></textarea>
+
+    <select id="ratio">
+      <option value="9:16">TikTok / Reels (9:16)</option>
+      <option value="16:9">YouTube (16:9)</option>
+      <option value="1:1">Instagram Post (1:1)</option>
+    </select>
+
+    <button id="generateBtn">دروستکردنی ڤیدیۆ</button>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    let credits = 50;
+    const creditsEl = document.getElementById("credits");
+    const statusEl = document.getElementById("status");
+    const btn = document.getElementById("generateBtn");
+
+    btn.addEventListener("click", () => {
+      const prompt = document.getElementById("prompt").value.trim();
+      const ratio = document.getElementById("ratio").value;
+
+      if (!prompt) {
+        alert("تکایە سەرەتا دەقێک بنووسە.");
+        return;
+      }
+      if (credits < 10) {
+        alert("کرێدیتەکەت تەواو بووە! پلانێک بکڕە.");
+        return;
+      }
+
+      credits -= 10;
+      creditsEl.textContent = credits;
+      btn.disabled = true;
+      statusEl.style.display = "block";
+      statusEl.textContent = `داواکارییەکە نێردرا (${ratio})... لە چاوەڕوانی بەستنەوەی API-ی ڕاستەقینەدایە.`;
+
+      setTimeout(() => {
+        statusEl.textContent = "تاقیکردنەوەی ڕووکار تەواو بوو. هەنگاوی دواتر: بەستنەوەی Backend و API.";
+        btn.disabled = false;
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
